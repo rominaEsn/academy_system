@@ -7,22 +7,32 @@ from models import (
     TrainingCourse, TraineeProfile, TraineeEnrollment, EnrollmentState
 )
 
+
 class TuitionFeeCalculator:
     EARLY_BIRD_DISCOUNT_PERCENT = 15.0
     ALUMNI_DISCOUNT_PERCENT = 10.0
-
+    CORPORATE_DISCOUNT_PERCENT = 20.0
+    
     @classmethod
-    def compute_tuition(cls, course: TrainingCourse, is_early_bird: bool, is_alumni: bool) -> float:
+    def compute_tuition(
+        cls,
+        course: TrainingCourse,
+        is_early_bird: bool,
+        is_alumni: bool,
+        is_corporate: bool = False
+    ) -> float:
+
         fee = course.tuition_fee
         discount_percent = 0.0
-
         if is_early_bird:
             discount_percent += cls.EARLY_BIRD_DISCOUNT_PERCENT
         if is_alumni:
             discount_percent += cls.ALUMNI_DISCOUNT_PERCENT
-
+        if is_corporate:
+            discount_percent += cls.CORPORATE_DISCOUNT_PERCENT
         discount_amount = fee * (discount_percent / 100.0)
         net_fee = fee - discount_amount
+
         return round(max(0.0, net_fee), 2)
 
 
