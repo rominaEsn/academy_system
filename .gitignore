@@ -5,3 +5,7 @@ __pycache__/
 htmlcov/
 venv/
 .env
+
+# Ignore certificate PDFs except the sample file
+certificates/*.pdf
+!certificates/sample_certificate.pdf
