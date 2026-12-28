@@ -27,8 +27,8 @@ class TuitionFeeCalculator:
 
 
 class AcademyEnrollmentManager:
-    MIN_ATTENDANCE_FOR_CERTIFICATE = 0.80  # 80%
-    MIN_EXAM_SCORE_FOR_CERTIFICATE = 70.0  # 70/100
+    MIN_ATTENDANCE_FOR_CERTIFICATE = 0.90  # 90%
+    MIN_EXAM_SCORE_FOR_CERTIFICATE = 75.0  # 75/100
 
     def __init__(self):
         self.courses: Dict[str, TrainingCourse] = {}
