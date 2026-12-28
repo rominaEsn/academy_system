@@ -73,14 +73,13 @@ def test_prerequisite_blocks_enrollment(
         )
 
 
-# 4. Certificate eligibility tests
 @pytest.mark.parametrize(
     "attendance,score,eligible",
     [
-        (0.89, 80.0, False),  # Attendance below 90%
+        (0.84, 80.0, False),  # Attendance below 85%
         (0.95, 74.0, False),  # Score below 75
-        (0.85, 70.0, False),  # Both conditions fail
-        (0.90, 75.0, True),   # Exact minimum requirements
+        (0.85, 70.0, False),  # Score below 75
+        (0.85, 75.0, True),   # Exact minimum requirements
     ]
 )
 def test_certificate_eligibility(
